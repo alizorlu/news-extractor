@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "url": "https://example.com/haber/ornek",
+  "resolvedUrl": "https://example.com/haber/ornek",
+  "title": "Ankara'da yeni araştırma merkezi açıldı",
+  "description": "Merkez, yerel araştırmacılara ortak çalışma alanları sunacak.",
+  "image": "https://example.com/images/arastirma.jpg",
+  "publishDate": "2026-10-26T10:30:00+03:00",
+  "modifiedDate": "2026-10-26T12:15:00+03:00",
+  "content": "Ankara'da açılan yeni araştırma merkezi, üniversite öğrencileri ve araştırmacılar için ortak çalışma alanları sunacak. Merkezde yapılan tanıtım toplantısında laboratuvarların kullanım koşulları, proje başvuru takvimi ve eğitim programlarının ayrıntıları paylaşıldı. Yetkililer, farklı disiplinlerden ekiplerin aynı çalışma alanlarında buluşmasının araştırma süreçlerine katkı sağlayacağını belirtti.\n\nİlk aşamada üç laboratuvarın kullanıma açılacağı merkezde, öğrenciler deney tasarımı ve veri analizi konusunda eğitim alabilecek. Başvuruların çevrim içi olarak kabul edilmesi, uygun bulunan ekiplerin ise belirlenen takvime göre çalışma alanlarına yerleştirilmesi planlanıyor. Eğitmenler, başvuru sürecinde proje amacının açık biçimde anlatılmasını istedi.\n\nMerkezin yönetimi, çalışmaların sonuçlarını düzenli toplantılarla kamuoyuyla paylaşacağını açıkladı. Önümüzdeki dönemde yerel kurumlarla ortak projeler hazırlanması ve araştırma ekiplerine danışmanlık desteği sunulması hedefleniyor. Açılışa katılan öğrenciler, farklı alanlarda çalışan araştırmacılarla tanışma fırsatı bulduklarını söyledi. Haberin son paragrafı bu özgün cümleyle tamamlanıyor.",
+  "authors": [
+    "Ayşe Yılmaz"
+  ],
+  "publisher": "Örnek Haber",
+  "language": "tr",
+  "extractor": "newspaper4k",
+  "fallbackUsed": false,
+  "fallbackReason": null,
+  "wordCount": 125,
+  "charCount": 1153,
+  "attempts": [
+    {
+      "extractor": "newspaper4k",
+      "status": "accepted",
+      "reason": null,
+      "charCount": 1153,
+      "wordCount": 125
+    }
+  ],
+  "warnings": [],
+  "fieldSources": {
+    "title": "jsonld.headline",
+    "description": "jsonld.description",
+    "image": "jsonld.image",
+    "authors": "jsonld.author",
+    "publisher": "jsonld.publisher",
+    "language": "jsonld.inLanguage",
+    "publishDate": "jsonld.datePublished",
+    "modifiedDate": "jsonld.dateModified",
+    "content": "newspaper4k"
+  },
+  "publishDateSource": "jsonld.datePublished",
+  "publishDatePrecision": "datetime",
+  "fetchedAt": "2026-10-26T11:36:08.256207+00:00",
+  "durationMs": 0
+}

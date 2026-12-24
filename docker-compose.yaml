@@ -1,0 +1,37 @@
+services:
+  news-extractor:
+    build:
+      context: .
+      target: runtime
+    image: news-extractor-api:1.0.0
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-8000}:8000"
+    environment:
+      API_KEY: "${API_KEY:-}"
+      MIN_TEXT_CHARS: "${MIN_TEXT_CHARS:-200}"
+      MIN_WORD_COUNT: "${MIN_WORD_COUNT:-40}"
+      FETCH_TIMEOUT_SECONDS: "${FETCH_TIMEOUT_SECONDS:-20}"
+      EXTRACTION_TIMEOUT_SECONDS: "${EXTRACTION_TIMEOUT_SECONDS:-20}"
+      MAX_HTML_BYTES: "${MAX_HTML_BYTES:-5000000}"
+      MAX_REDIRECTS: "${MAX_REDIRECTS:-5}"
+      MAX_CONCURRENT_REQUESTS: "${MAX_CONCURRENT_REQUESTS:-4}"
+      MAX_PARSER_WORKERS: "${MAX_PARSER_WORKERS:-2}"
+      USER_AGENT: "${USER_AGENT:-Brand724NewsExtractor/1.0}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 2.0
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

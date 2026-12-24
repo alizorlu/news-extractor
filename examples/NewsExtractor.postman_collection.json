@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "Brand724 — News Extractor API",
+    "description": "Newspaper4k ile haber çıkarımı; boş, kısa veya hatalı sonuçta aynı HTML üzerinde Trafilatura fallback. Önce baseUrl, apiKey ve newsUrl değişkenlerini ayarlayın. newsUrl varsayılanı yer tutucudur; gerçek bir haber URL'si kullanın. API anahtarı kullanılmıyorsa apiKey boş kalabilir.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newsUrl",
+      "value": "https://example.com/article",
+      "type": "string"
+    },
+    {
+      "key": "disclosureIndex",
+      "value": "1716455",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "API sürecinin yanıt verebildiğini kontrol eder. Haber sitesine erişimi veya metin çıkarımını sınamaz."
+      },
+      "response": []
+    },
+    {
+      "name": "Kurumlar",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen kurumlar", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar"}},
+        {"name": "İletişim Başkanlığı", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/iletisimbaskanligi"}},
+        {"name": "Cumhurbaşkanlığı", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/cumhurbaskanligi"}},
+        {"name": "TBMM", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/tbmm"}},
+        {"name": "AFAD", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/afad"}},
+        {"name": "BTK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/btk"}},
+        {"name": "Rekabet Kurumu", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/rekabet"}},
+        {"name": "EPDK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/epdk"}},
+        {"name": "RTÜK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/rtuk"}},
+        {"name": "KVKK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/kvkk"}},
+        {"name": "Anayasa Mahkemesi", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/anasayasa"}},
+        {"name": "Yargıtay", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/yargitay"}},
+        {"name": "Danıştay", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/danistay"}},
+        {"name": "Sayıştay", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/sayistay"}},
+        {"name": "YÖK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/yok"}},
+        {"name": "ÖSYM", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/osym"}},
+        {"name": "TÜBİTAK", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/tubitak"}},
+        {"name": "WHO", "request": {"method": "GET", "url": "{{baseUrl}}/kurumlar/who"}}
+      ]
+    },
+    {
+      "name": "Kulüpler",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen kulüpler", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler"}},
+        {"name": "Fenerbahçe", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/fenerbahce"}},
+        {"name": "Beşiktaş", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/besiktas"}},
+        {"name": "Trabzonspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/trabzonspor"}},
+        {"name": "İstanbul Başakşehir", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/istanbulbasaksehir"}},
+        {"name": "Samsunspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/samsunspor"}},
+        {"name": "Konyaspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/konyaspor"}},
+        {"name": "Göztepe", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/goztepespor"}},
+        {"name": "Antalyaspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/antalyaspor"}},
+        {"name": "Eyüpspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/eyupspor"}},
+        {"name": "Galatasaray", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/galatasaray"}},
+        {"name": "Alanyaspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/alanyaspor"}},
+        {"name": "Çaykur Rizespor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/caykurrizespor"}},
+        {"name": "Gaziantep Futbol Kulübü", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/gaziantepfutbolkulubu"}},
+        {"name": "Sivasspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/sivasspor"}},
+        {"name": "Kocaelispor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/kocaelispor"}},
+        {"name": "Gençlerbirliği", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/genclerbirligi"}},
+        {"name": "Amedspor", "request": {"method": "GET", "url": "{{baseUrl}}/kulupler/amed"}}
+      ]
+    },
+    {
+      "name": "Holdingler",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen holdingler", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler"}},
+        {"name": "Anadolu Grubu", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/anadolugrubu"}},
+        {"name": "Sabancı Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/sabancı"}},
+        {"name": "Koç Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/koc"}},
+        {"name": "Yıldız Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/yıldız"}},
+        {"name": "Borusan", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/borusan"}},
+        {"name": "ENKA", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/enka"}},
+        {"name": "Kibar Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/kibar"}},
+        {"name": "OYAK", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/oyak"}},
+        {"name": "Tekfen Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/tekfen"}},
+        {"name": "Alarko Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/alarko"}},
+        {"name": "Doğan Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/dogan"}},
+        {"name": "Çalık Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/calik"}},
+        {"name": "Rönesans Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/ronesans"}},
+        {"name": "SANKO Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/sanko"}},
+        {"name": "Yaşar Holding", "request": {"method": "GET", "url": "{{baseUrl}}/holdingler/yasar"}}
+      ]
+    },
+    {
+      "name": "Bankalar",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen bankalar", "request": {"method": "GET", "url": "{{baseUrl}}/bankalar"}},
+        {"name": "Ziraat Bankası", "request": {"method": "GET", "url": "{{baseUrl}}/bankalar/ziraat"}},
+        {"name": "Halkbank", "request": {"method": "GET", "url": "{{baseUrl}}/bankalar/halkbank"}}
+      ]
+    },
+    {
+      "name": "Kampanyalar",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Kampanya kaynakları", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya"}},
+        {"name": "Alışveriş kaynakları", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/alisveris"}},
+        {"name": "A101", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/alisveris/a101"}},
+        {"name": "Kampanya bankaları", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar"}},
+        {"name": "VakıfBank", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/vakifbank"}},
+        {"name": "Ziraat Dinamik", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/ziraatdinamik"}},
+        {"name": "Ziraat Süper Platform", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/ziraat"}},
+        {"name": "Ziraat Katılım", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/ziraatkatilim"}},
+        {"name": "Vakıf Katılım", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/vakifkatilim"}},
+        {"name": "Emlak Katılım", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/emlakkatilim"}},
+        {"name": "Alternatif Bank", "request": {"method": "GET", "url": "{{baseUrl}}/kampanya/bankalar/alternatifbank"}}
+      ]
+    },
+    {
+      "name": "KAP — Bildirim detayı",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/news/kap/{{disclosureIndex}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["news", "kap", "{{disclosureIndex}}"]
+        },
+        "description": "Bildirim metnini ve ek bağlantılarını getirir. attachment_content alanında Word çıktısı ve okunabilen PDF eklerinin metni bulunur."
+      },
+      "response": []
+    },
+    {
+      "name": "Extract — Turkish",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"{{newsUrl}}\",\n  \"language\": \"tr\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/news/extract",
+          "host": ["{{baseUrl}}"],
+          "path": ["news", "extract"]
+        },
+        "description": "Türkçe haberin title, description, image, publishDate, content ve tanılama alanlarını getirir. Newspaper4k önce denenir. Varsayılan olarak en az 200 karakter ve 40 kelime gerekir; ilk sonuç bunu karşılamazsa Trafilatura aynı HTML'i işler. Fallback otomatik çalışır. İki motor da yeterli sonuç çıkaramazsa HTTP 422 döner. Postman istek zaman aşımını en az 70000 ms seçin."
+      },
+      "response": []
+    },
+    {
+      "name": "Extract — Auto language",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"{{newsUrl}}\",\n  \"language\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/news/extract",
+          "host": ["{{baseUrl}}"],
+          "path": ["news", "extract"]
+        },
+        "description": "Dil parametresini zorlamadan aynı haber çıkarma akışını çalıştırır. newsUrl değişkenini gerçek haber adresiyle değiştirin."
+      },
+      "response": []
+    }
+  ]
+}
