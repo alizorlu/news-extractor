@@ -13,9 +13,9 @@ class InstitutionArticle(BaseModel):
     image: str | None
     url: str
     sourceUrl: str | None = Field(default=None, exclude_if=lambda value: value is None)
-    contentSource: Literal["listing_summary", "image_only"] | None = Field(
+    contentSource: Literal["listing_summary", "image_only", "listing_only"] | None = Field(
         default=None, exclude_if=lambda value: value is None,
-        description="Yalnızca tam metin yerine liste özeti veya sadece görsel sunulduğunda belirtilir.",
+        description="Tam metin yerine liste özeti, sadece görsel veya yalnızca liste bilgileri döndüğünde belirtilir.",
     )
 
 
@@ -23,6 +23,14 @@ class InstitutionNews(BaseModel):
     success: Literal[True] = True
     count: int
     items: list[InstitutionArticle]
+
+
+class UndatedArticle(InstitutionArticle):
+    publishDate: None = Field(description="Kaynak yayın tarihi vermiyorsa null.")
+
+
+class EnergyNews(InstitutionNews):
+    items: list[InstitutionArticle | UndatedArticle]
 
 
 class BankArticle(InstitutionArticle):
@@ -56,7 +64,7 @@ class InstitutionInfo(BaseModel):
     name: str
     endpoint: str
     sources: list[str]
-    perSource: int
+    perSource: int | list[int] = Field(description="Ortak sınır veya sources sırasıyla her listenin sınırı.")
     limit: int
 
 
@@ -64,6 +72,12 @@ class InstitutionDirectory(BaseModel):
     success: Literal[True] = True
     count: int
     items: list[InstitutionInfo]
+
+
+class CategoryDirectory(BaseModel):
+    success: Literal[True] = True
+    count: int
+    items: list[str]
 
 
 class ExtractRequest(BaseModel):

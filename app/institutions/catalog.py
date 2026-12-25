@@ -6,13 +6,19 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Institution:
     name: str
-    per_source: int
+    per_source: int | tuple[int, ...]
     sources: tuple[str, ...]
     total: int | None = None
 
     @property
+    def source_limits(self) -> tuple[int, ...]:
+        if isinstance(self.per_source, int):
+            return (self.per_source,) * len(self.sources)
+        return self.per_source
+
+    @property
     def limit(self) -> int:
-        return self.total or self.per_source * len(self.sources)
+        return self.total or sum(self.source_limits)
 
 
 CATALOG = {

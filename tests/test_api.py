@@ -31,6 +31,43 @@ def test_health_and_swagger_contract(client):
     assert client.get("/docs").status_code == 200
 
 
+def test_corporate_directory_lists_only_category_paths(client):
+    items = ["/holdingler", "/bankalar", "/kulupler", "/kurumlar", "/siyasipartiler",
+             "/savunmasanayi", "/belediyeler", "/enerji", "/otomotiv", "/odalar", "/sendikalar", "/vakiflar"]
+    expected = {"success": True, "count": 12, "items": items}
+    assert client.get("/nabza-kurumsal").json() == expected
+    assert client.get("/nabza-kurumsal/", follow_redirects=False).json() == expected
+    for path in items:
+        assert client.get(path, follow_redirects=False).status_code == 200
+
+
+def test_sector_directories_and_aliases():
+    with TestClient(main.create_app(Settings(api_key="test"))) as client:
+        paths = client.get("/openapi.json").json()["paths"]
+        for prefix, count, sources in (("/otomotiv", 7, 7), ("/odalar", 12, 20),
+                                       ("/sendikalar", 14, 18), ("/sendika", 14, 18), ("/vakiflar", 10, 12)):
+            assert client.get(prefix).status_code == 401
+            data = client.get(prefix + "/", headers={"X-API-Key": "test"}, follow_redirects=False).json()
+            assert data["count"] == len(data["items"]) == count
+            assert sum(len(item["sources"]) for item in data["items"]) == sources
+            for item in data["items"]:
+                assert item["endpoint"] == prefix + "/" + item["slug"]
+                assert item["perSource"] == 2 and item["limit"] == len(item["sources"]) * 2
+                assert client.get(item["endpoint"]).status_code == 401
+                if prefix != "/sendika":
+                    assert item["endpoint"] in paths
+
+
+def test_corporate_directory_requires_configured_key():
+    with TestClient(main.create_app(Settings(api_key="test-only-key"))) as client:
+        for path in ("/nabza-kurumsal", "/nabza-kurumsal/"):
+            assert client.get(path).status_code == 401
+            assert client.get(path, headers={"X-API-Key": "test-only-key"}).status_code == 200
+        for path in ("/savunmasanayi", "/belediyeler", "/belediyler/adanabb", "/belediyler/sanliurfabb",
+                     "/belediyeler/istanbulbb", "/savunmasanayi/bmc"):
+            assert client.get(path).status_code == 401
+
+
 def test_api_real_worker_extracts_without_a_second_download(client, monkeypatch):
     downloader = AsyncMock(return_value=FetchResult(HTML, URL, 200))
     monkeypatch.setattr(main, "fetch_html", downloader)

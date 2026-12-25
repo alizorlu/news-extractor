@@ -139,7 +139,8 @@ def parse_listing(
                 stamp = parse_date(node.get("datetime") or text(node))
                 if not stamp:
                     continue
-            images = row.xpath(".//@data-resim-yolu | .//img/@data-src | .//div[@class='img lazy']/@data-src")
+            images = row.xpath(".//@data-resim-yolu | .//img/@data-src | .//div[@class='img lazy']/@data-src"
+                               " | .//div[contains(@class,'mkeHaberImg')]/@data-src")
             images = images or row.xpath(".//img/@src")
             if slug == "epdk":
                 for style in row.xpath(".//@style"):

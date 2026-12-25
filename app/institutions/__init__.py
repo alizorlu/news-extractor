@@ -22,6 +22,7 @@ from .parsers import Card, parse_detail, parse_listing
 class Reader:
     catalog = CATALOG
     response_model = InstitutionNews
+    keep_cross_posts = False
 
     def __init__(self, slug: str, request: Request):
         self.slug = slug
@@ -32,9 +33,9 @@ class Reader:
         self.timed_out = False
         self.blocked = False
 
-    async def _html(self, url: str) -> str:
+    async def _html(self, url: str, *, max_bytes: int | None = None) -> str:
         page = await fetch_html(
-            url, timeout_seconds=self.settings.fetch_timeout_seconds, max_bytes=self.settings.max_html_bytes,
+            url, timeout_seconds=self.settings.fetch_timeout_seconds, max_bytes=max_bytes or self.settings.max_html_bytes,
             max_redirects=0, user_agent=self.settings.user_agent,
         )
         return page.html
@@ -85,9 +86,10 @@ class Reader:
     def _select(self, lists):
         # Select per category before merging, so a busy source cannot crowd out the others.
         selected = {}
-        for source, cards in zip(self.org.sources, lists):
-            for card in (cards or [])[:self.org.per_source]:
-                selected.setdefault(card.url, (source, card))
+        for source, cards, size in zip(self.org.sources, lists, self.org.source_limits, strict=True):
+            for card in (cards or [])[:size]:
+                key = (source, card.url) if self.keep_cross_posts else card.url
+                selected.setdefault(key, (source, card))
         entries = sorted(selected.values(), key=lambda pair: pair[1].published or datetime.min, reverse=True)
         return entries[:self.org.limit]
 
@@ -103,14 +105,20 @@ class Reader:
                 lists = await asyncio.gather(*(self._attempt(self._list, source) for source in self.org.sources))
                 entries = self._select(lists)
 
-                async def collect(index, source, card):
+                # A story can head multiple archives. Fetch its detail just once.
+                groups = {}
+                for i, (source, card) in enumerate(entries):
+                    _, positions = groups.setdefault(card.url, (card, []))
+                    positions.append((i, source))
+
+                async def collect(card, positions):
                     article = await self._attempt(self._article, card)
                     if article:
-                        if len(self.org.sources) > 1:
-                            article.sourceUrl = source
-                        stories[index] = article
+                        for index, source in positions:
+                            stories[index] = (article.model_copy(update={"sourceUrl": source})
+                                              if len(self.org.sources) > 1 else article)
 
-                await asyncio.gather(*(collect(i, *entry) for i, entry in enumerate(entries)))
+                await asyncio.gather(*(collect(*group) for group in groups.values()))
         except TimeoutError:
             self.timed_out = True
         if not stories:
@@ -127,7 +135,7 @@ class Reader:
         return self.response_model(count=len(items), items=items)
 
 
-def _endpoint(slug: str, reader: type[Reader]):
+def news_endpoint(slug: str, reader: type[Reader]):
     key = reader, slug
 
     async def news(request: Request):
@@ -173,11 +181,11 @@ def news_router(
 
     routes.add_api_route("/", directory, methods=["GET"], include_in_schema=False)
     for alias, slug in (aliases or {}).items():
-        routes.add_api_route(f"/{alias}", _endpoint(slug, reader), methods=["GET"], include_in_schema=False,
+        routes.add_api_route(f"/{alias}", news_endpoint(slug, reader), methods=["GET"], include_in_schema=False,
                              response_model=reader.response_model)
     for slug, org in catalog.items():
         routes.add_api_route(
-            f"/{slug}", _endpoint(slug, reader), methods=["GET"], name=f"{slug}_news",
+            f"/{slug}", news_endpoint(slug, reader), methods=["GET"], name=f"{slug}_news",
             response_model=reader.response_model,
             summary=f"{org.name} — son {org.limit} kayıt",
             description="\n\n".join(org.sources),

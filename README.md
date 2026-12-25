@@ -51,6 +51,246 @@ WHO ve Danıştay için sitenin kullandığı resmî JSON akışları okunur. Ta
 
 AFAD ve KVKK için mevcut GlobalSign ara sertifikası, Anayasa Mahkemesi için [GlobalSign GCC R6 AlphaSSL CA 2025](https://secure.globalsign.com/cacert/gsgccr6alphasslca2025.crt) kullanılır. Alan adı ve sistem köküne kadar sertifika doğrulaması açıktır.
 
+## Nabza Kurumsal
+
+`GET /nabza-kurumsal` yalnızca kategori yollarını listeler. `items` alanı `["/holdingler", "/bankalar", "/kulupler", "/kurumlar", "/siyasipartiler", "/savunmasanayi", "/belediyeler", "/enerji", "/otomotiv", "/odalar", "/sendikalar", "/vakiflar"]`, `count` ise kategori sayısıdır. Siteleri görmek için ilgili kategoriye `GET` isteği gönderin. `API_KEY` tanımlıysa `X-API-Key` başlığını ekleyin.
+
+```bash
+curl 'http://127.0.0.1:8000/nabza-kurumsal'
+```
+
+### Nabza Kurumsal yol haritası
+
+Hedef, Türkiye'deki resmî ve kurumsal haber kaynaklarını `/nabza-kurumsal` üzerinden erişilebilen tek bir dizinde toplamak. Aşağıdaki 14 kategori öneri aşamasındadır; henüz API'de kullanıma açık değildir. Ticari kampanyalar `/kampanya` altında ayrı tutulur.
+
+#### Kamu ve yönetim
+
+- `/valilikler` — 81 il valiliği
+- `/bakanliklar` — Tüm bakanlıklar
+- `/universiteler` — Devlet ve vakıf üniversiteleri
+- `/elcilikler` — Büyükelçilikler ve konsolosluklar
+
+#### Ekonomi ve finans
+
+- `/borsalar` — Borsa İstanbul ve ticaret borsaları
+- `/sigortalar` — Allianz, Anadolu Sigorta, Türkiye Sigorta
+- `/aracikurumlar` — İş Yatırım, Gedik Yatırım, İnfo Yatırım
+- `/dernekler` — ASKON ve diğer dernekler (TÜSİAD ve MÜSİAD şu anda `/odalar` altında)
+
+#### Şirketler ve sektörler
+
+- `/teknoloji` — Turkcell, Türk Telekom, Vodafone
+- `/havayollari` — THY, Pegasus, AJet
+- `/perakende` — BİM, A101, Migros, ŞOK
+- `/eticaret` — Trendyol, Hepsiburada, Amazon Türkiye
+
+#### Spor, uluslararası kuruluşlar ve sivil toplum
+
+- `/federasyonlar` — TFF, TBF, TVF
+- `/uluslararasi` — NATO, BM, AB, IMF, Dünya Bankası, WHO
+
+#### Önerilen öncelik sırası
+
+Yerel haber kapsamını genişletmek için ilk aşamada 81 valiliğin ve 30 büyükşehir belediyesinin resmî haber kaynaklarına odaklanılması öneriliyor.
+
+1. `/valilikler`
+2. `/bakanliklar`
+3. `/belediyeler` — Mevcut 9 büyükşehir belediyesine diğer büyükşehir ve il belediyelerini ekleme.
+4. `/savunmasanayi` — Mevcut kaynaklara ASELSAN, ROKETSAN ve TUSAŞ'ı ekleme.
+5. `/federasyonlar`
+6. `/universiteler`
+7. `/uluslararasi`
+
+## Vakıf haberleri ve duyuruları
+
+`GET /vakiflar` desteklenen 10 vakfı, resmî liste adreslerini ve kayıt sınırlarını gösterir. `GET /vakiflar/{slug}` her listeden en yeni 2 kaydı seçer. TEV ve TEMA'nın iki ayrı listesi olduğu için bu uçlar en fazla 4, diğerleri en fazla 2 kayıt döndürür.
+
+- `/vakiflar/tev` — Türk Eğitim Vakfı: [Duyurular](https://www.tev.org.tr/kurumsal-duyurular/tr/13/duyurular) ve [Haberler](https://www.tev.org.tr/kurumsal-haberler/tr/11/haberler)
+- `/vakiflar/losev` — LÖSEV: [Duyurular](https://www.losev.org.tr/duyurular)
+- `/vakiflar/tegv` — Türkiye Eğitim Gönüllüleri Vakfı: [Haberler](https://tegv.org/haberler)
+- `/vakiflar/tema` — TEMA Vakfı: [Basın bültenleri](https://www.tema.org.tr/basin-odasi/basin-bultenleri) ve [Bizden haberler](https://www.tema.org.tr/basin-odasi/bizden-haberler)
+- `/vakiflar/sabancivakfi` — Sabancı Vakfı: [Basın bültenleri](https://www.sabancivakfi.org/basin-bultenleri)
+- `/vakiflar/koc` — Vehbi Koç Vakfı: [Haberler](https://www.vkv.org.tr/haberler.aspx?hl=tr)
+- `/vakiflar/mehmetcik` — TSK Mehmetçik Vakfı: [Vakıftan güncel haberler](https://www.mehmetcik.org.tr/vakiftan-guncel-haberler)
+- `/vakiflar/tdv` — Türkiye Diyanet Vakfı: [Haberler](https://tdv.org/tr-TR/kategori/haberler/)
+- `/vakiflar/ihh` — İHH İnsani Yardım Vakfı: [Haberler](https://ihh.org.tr/haber)
+- `/vakiflar/iksv` — İKSV İstanbul Film Festivali: [Haber arşivi](https://film.iksv.org/tr/arsiv/haberler)
+
+Yanıt `success`, `count` ve `items` alanlarından oluşur. Her kayıtta `title`, `publishDate`, `content`, `image` ve `url` bulunur. TEV ve TEMA için `sourceUrl` ilgili listeyi belirtir. Görsel yoksa `image` değeri `null` olur. Vehbi Koç Vakfı yayın tarihi vermediğinde arşiv sırası korunur ve `publishDate` alanı `null` döner.
+
+```bash
+curl 'http://127.0.0.1:8000/vakiflar'
+curl 'http://127.0.0.1:8000/vakiflar/tev'
+curl 'http://127.0.0.1:8000/vakiflar/tema'
+```
+
+Sabancı Vakfı'nın resmî bülten API'si için [RapidSSL TLS RSA CA G1](https://cacerts.digicert.com/RapidSSLTLSRSACAG1.crt) ara sertifikası ve OpenSSL'in varsayılan şifre takımları kullanılır. Alan adı ve sistem kökü doğrulaması açıktır.
+
+## Otomotiv, odalar ve sendikalar
+
+`GET /otomotiv`, `GET /odalar` ve `GET /sendikalar` kuruluşları, resmî kaynak adreslerini ve kayıt sınırlarını listeler. Aşağıdaki kuruluş yolları **her kaynaktan en yeni 2 kaydı** seçer. Örneğin `/odalar/izto` üç ayrı duyuru listesinden toplam 6 kayıt döndürebilir.
+
+Her kayıtta `title`, `publishDate`, `content`, `image` ve `url` bulunur. Birden çok liste varsa `sourceUrl` ilgili listeyi gösterir. Aynı haber iki listenin de ilk ikisindeyse her liste için ayrı döner. Görsel veya yayın tarihi belirtilmemişse ilgili alan `null` olabilir. Okunamayan kaynaklar varsa sonuç kısmi olabilir; tüm kaynaklar erişimi reddederse `502 source_blocked` döner.
+
+```bash
+curl 'http://127.0.0.1:8000/otomotiv/oyak-renault'
+curl 'http://127.0.0.1:8000/odalar/izto'
+curl 'http://127.0.0.1:8000/sendika/memursen'
+```
+
+### Otomotiv — 7 kuruluş
+
+- `/otomotiv/fordotosan` — Ford Otosan, basın kitleri
+- `/otomotiv/tofas` — Tofaş, basın odası
+- `/otomotiv/oyak-renault` — Oyak Renault, basın bültenleri
+- `/otomotiv/hyundai` — Hyundai, haber merkezi
+- `/otomotiv/anadoluisuzu` — Anadolu Isuzu
+- `/otomotiv/karsan` — Karsan
+- `/otomotiv/dogusoto` — Doğuş Oto
+
+Ford Otosan için mevcut GlobalSign R46 OV, Anadolu Isuzu için [GlobalSign R46 AlphaSSL](https://secure.globalsign.com/cacert/gsgccr46alphasslca2025.crt) ara sertifikası kullanılır. Alan adı ve sistem kökü doğrulaması açıktır. Togg henüz desteklenmiyor.
+
+### Odalar ve iş dünyası — 12 kuruluş
+
+- `/odalar/tobb` — TOBB, haber arşivi
+- `/odalar/deik` — DEİK, basın açıklamaları ve duyurular
+- `/odalar/tim` — TİM
+- `/odalar/tusiad` — TÜSİAD
+- `/odalar/musiad` — MÜSİAD, duyurular
+- `/odalar/ito` — İstanbul Ticaret Odası, haberler ve duyurular
+- `/odalar/iso` — İstanbul Sanayi Odası
+- `/odalar/ato` — Ankara Ticaret Odası, haberler ve duyurular
+- `/odalar/aso` — Ankara Sanayi Odası, haberler ve duyurular
+- `/odalar/izto` — İzmir Ticaret Odası, genel duyurular, oda duyuruları ve dış ticaret duyuruları
+- `/odalar/ebso` — Ege Bölgesi Sanayi Odası, diğer haberler, haberler ve EBSO duyuruları
+- `/odalar/kto` — Konya Ticaret Odası
+
+### Sendikalar — 14 kuruluş
+
+`/sendika` ve `/sendika/{slug}` aynı dizin ve haberler için alternatif yollardır. Örneğin `/sendika/memursen` ve `/sendikalar/memursen` aynı sonucu ve önbelleği paylaşır. `/nabza-kurumsal` ve Swagger'da yalnızca `/sendikalar` gösterilir.
+
+- `/sendikalar/turkis` — TÜRK-İŞ, arşiv
+- `/sendikalar/hakis` — HAK-İŞ
+- `/sendikalar/memursen` — Memur-Sen, resmî haber ve detay API'si
+- `/sendikalar/disk` — DİSK
+- `/sendikalar/kamusen` — Türkiye Kamu-Sen
+- `/sendikalar/kesk` — KESK, manşet ve basın açıklamaları
+- `/sendikalar/birlesikkamuis` — Birleşik Kamu-İş
+- `/sendikalar/tisk` — TİSK, basın bültenleri ve duyurular
+- `/sendikalar/tummetal` — Türk Metal
+- `/sendikalar/egitimbirsen` — Eğitim-Bir-Sen
+- `/sendikalar/turkegitimsen` — Türk Eğitim-Sen, duyurular ve haberler
+- `/sendikalar/egitimsen` — Eğitim Sen, basın açıklamaları ve haberler
+- `/sendikalar/egitimis` — Eğitim-İş
+- `/sendikalar/sagliksen` — Sağlık-Sen
+
+## Enerji haberleri ve duyuruları
+
+`GET /enerji` desteklenen 17 kuruluşu, kaynaklarını (`sources`) ve kayıt sınırlarını listeler. `GET /enerji/{slug}` her listeden en yeni 2 kaydı seçer. Sonuçlarda `title`, `publishDate`, `content`, `image` ve `url` bulunur. İki kaynaklı kuruluşlarda `sourceUrl` kaydın hangi listeden geldiğini gösterir. Aynı URL bir kez döner. `API_KEY` tanımlıysa `X-API-Key` başlığını ekleyin.
+
+```bash
+curl 'http://127.0.0.1:8000/enerji'
+curl 'http://127.0.0.1:8000/enerji/botas'
+curl 'http://127.0.0.1:8000/enerji/tedas'
+```
+
+**2 haber ve 2 duyuru:**
+
+- `/enerji/euas` — EÜAŞ: [Haberler](https://www.euas.gov.tr/haberler), [Duyurular](https://www.euas.gov.tr/duyurular)
+- `/enerji/teias` — TEİAŞ: [Haberler](https://www.teias.gov.tr/haberler), [Duyurular](https://www.teias.gov.tr/duyurular)
+- `/enerji/tedas` — TEDAŞ: [Haberler](https://www.tedas.gov.tr/tr/1/Haberler/AllNews), [Duyurular](https://www.tedas.gov.tr/tr/1/Duyurular/AllAnnouncement)
+- `/enerji/igdas` — İGDAŞ: [Duyurular](https://igdas.istanbul/kurumsal/haberler-duyurular/duyurular), [Haberler](https://igdas.istanbul/kurumsal/haberler-duyurular/haberler)
+- `/enerji/tenmak` — TENMAK: [Haberler](https://www.tenmak.gov.tr/haberler), [Duyurular](https://www.tenmak.gov.tr/duyurular)
+
+**Tek listeden 2 kayıt:**
+
+- `/enerji/botas` — [BOTAŞ](https://www.botas.gov.tr/Kategori/guncel-haberler/1)
+- `/enerji/tpao` — [TPAO](https://www.tpao.gov.tr/haberler)
+- `/enerji/enerjisa` — [Enerjisa](https://www.enerjisa.com.tr/enerjisa-hakkinda/medya-merkezi/haberler-ve-duyurular)
+- `/enerji/epias` — [EPİAŞ](https://www.epias.com.tr/kurumsal/)
+- `/enerji/tupras` — [Tüpraş](https://www.tupras.com.tr/tr/tuprastan-haberler)
+- `/enerji/petrolofisi` — [Petrol Ofisi](https://www.petrolofisi.com.tr/kurumsal/haberler-ve-duyurular)
+- `/enerji/opet` — [OPET](https://www.opet.com.tr/basin-bultenleri)
+- `/enerji/socar` — [SOCAR Türkiye](https://www.socar.com.tr/basin-bultenleri)
+- `/enerji/aksa` — [Aksa Enerji](https://www.aksaenerji.com.tr/medya-merkezi/bultenler)
+- `/enerji/zorlu` — [Zorlu Enerji](https://www.zorluenerji.com.tr/basin-bultenleri)
+- `/enerji/aydem` — [Aydem Enerji](https://www.aydemenerji.com.tr/bizden-haberler/)
+- `/enerji/aksadogalgaz` — [Aksa Doğalgaz](https://www.aksadogalgaz.com.tr/tr/kurumsal/basinda-biz)
+
+OPET yayın tarihi vermediği için kaynak sırası korunur ve `publishDate` değeri `null` döner. Aksa Doğalgaz'da basın listesindeki tarih kullanılır. Yalnızca görsel içeren İGDAŞ duyurularında `contentSource` değeri `image_only`, `content` ise boş metindir. Yalnızca ek adı bulunan TEİAŞ duyurularında `listing_only` işaretiyle ek adı döner; ekin içeriği okunmaz. EÜAŞ için [DigiCert'in GeoTrust G5 ara sertifikası](https://cacerts.digicert.com/GeoTrustG5TLSRSA4096SHA3842022CA1.crt) kullanılır; alan adı ve sistem kökü doğrulaması açıktır.
+
+## Savunma sanayisi haberleri
+
+`GET /savunmasanayi` desteklenen 15 kuruluşu ve kaynak adreslerini listeler. Aşağıdaki adreslerin her biri `GET` ile en yeni 2 haberi döndürür. Kayıtlar `title`, `publishDate`, `content`, `image` ve `url` alanlarını içerir. Kaynak görsel yayımlamıyorsa `image` değeri `null` olabilir.
+
+- `/savunmasanayi/havelsan` — [HAVELSAN](https://www.havelsan.com/tr/haberler)
+- `/savunmasanayi/stm` — [STM](https://www.stm.com.tr/tr/haberler)
+- `/savunmasanayi/mke` — [MKE](https://www.mke.gov.tr/Haberler)
+- `/savunmasanayi/asfat` — [ASFAT](https://asfat.com.tr/haberler)
+- `/savunmasanayi/fnss` — [FNSS](https://www.fnss.com.tr/tr/medya/haberler)
+- `/savunmasanayi/otokar` — [Otokar](https://www.otokar.com.tr/haberler/guncel-haberler)
+- `/savunmasanayi/bmc` — [BMC](https://www.bmc.com.tr/kurumsal/haberler)
+- `/savunmasanayi/nurol` — [Nurol Makina](https://www.nurolmakina.com.tr/tr/haberler)
+- `/savunmasanayi/tei` — [TEI basın bültenleri](https://www.tei.com.tr/medya/basin-bultenleri)
+- `/savunmasanayi/alp` — [Alp Havacılık](https://www.alp.com.tr/Haberler/)
+- `/savunmasanayi/tubitaksage` — [TÜBİTAK SAGE](https://www.sage.tubitak.gov.tr/gundem/haberler/)
+- `/savunmasanayi/sarsilmaz` — [Sarsılmaz](https://www.sarsilmaz.com/tr/haberler)
+- `/savunmasanayi/tisarms` — [TİSAŞ](https://tisasarms.com/haberler)
+- `/savunmasanayi/aspilsan` — [ASPİLSAN Enerji](https://www.aspilsan.com/medya-merkezi/haberler/)
+- `/savunmasanayi/baykar` — [Baykar](https://baykartech.com/tr/haberler)
+
+Alp Havacılık'ta arşiv bağlantısı hata sayfasına yönlendirirse alternatif detay yalnızca başlık birebir eşleştiğinde kullanılır. Metin doğrulanamazsa `content` boş, `contentSource` ise `listing_only` olur. ASFAT'ta yalnızca özet varsa `contentSource` değeri `listing_summary` olur. STM için [DigiCert'in GeoTrust TLS RSA CA G1 ara sertifikası](https://cacerts.digicert.com/GeoTrustTLSRSACAG1.crt) kullanılır; alan adı ve sistem kökü doğrulanır.
+
+## Belediye haberleri ve duyuruları
+
+`GET /belediyeler` desteklenen 9 büyükşehir belediyesini listeler. Her listeye kendi sınırı uygulanır. Birden çok kaynağı olan belediyelerde `sourceUrl` haberin veya duyurunun hangi listeden geldiğini gösterir. Sonuçlar aynı URL'ye göre tekilleştirilir ve en yeniden eskiye sıralanır.
+
+- `/belediyeler/istanbulbb` — İstanbul: İBB'nin resmî API'sinden 3 haber ve 3 duyuru. `url` resmî API'deki detay kaydına gider.
+- `/belediyeler/ankarabb` — Ankara: 2 haber ve 2 duyuru.
+- `/belediyeler/izmirbb` — İzmir: 2 haber.
+- `/belediyeler/bursabb` — Bursa: 2 haber ve 2 duyuru.
+- `/belediyeler/konyabb` — Konya: 2 haber.
+- `/belediyeler/adanabb` — Adana: 2 haber.
+- `/belediyeler/sanliurfabb` — Şanlıurfa: 2 haber.
+- `/belediyeler/gaziantepbb` — Gaziantep: 2 haber ve 2 duyuru. Yalnızca belge tablosundan oluşan duyurularda belge adları ve geçerlilik tarihleri döner.
+- `/belediyeler/kocaelibb` — Kocaeli: 2 haber ve 2 duyuru.
+
+`/belediyler/adanabb` ve `/belediyler/sanliurfabb` aynı sonuçları veren alternatif yollardır. Dizin ve Swagger'da yalnızca `/belediyeler` yolları gösterilir.
+
+```bash
+curl 'http://127.0.0.1:8000/savunmasanayi/baykar'
+curl 'http://127.0.0.1:8000/belediyeler/istanbulbb'
+```
+
+## Siyasi parti haberleri
+
+`GET /siyasipartiler` desteklenen 17 partiyi, resmî liste adreslerini (`sources`) ve kayıt sınırlarını gösterir. `GET /siyasipartiler/{slug}` en yeni haberleri `title`, `publishDate`, `content`, `image` ve `url` alanlarıyla döndürür. Birden çok listesi olan partilerde `sourceUrl` ilgili listeyi belirtir. `API_KEY` tanımlıysa `X-API-Key` başlığını ekleyin.
+
+```bash
+curl 'http://127.0.0.1:8000/siyasipartiler'
+curl 'http://127.0.0.1:8000/siyasipartiler/demparti'
+```
+
+- `/siyasipartiler/akparti` — AK Parti: 3 haber.
+- `/siyasipartiler/chp` — CHP: MYK haberleri, basın açıklamaları ve etkinlik konuşmalarından 2'şer, toplam 6 kayıt.
+- `/siyasipartiler/demparti` — DEM Parti: 3 haber ve 2 basın açıklaması.
+- `/siyasipartiler/mhp` — MHP: Devlet Bahçeli'nin 2026 konuşmalarından 2 kayıt.
+- `/siyasipartiler/iyiparti` — İYİ Parti: 2 gündem haberi.
+- `/siyasipartiler/yenidenrefahpartisi` — Yeniden Refah Partisi: 3 haber.
+- `/siyasipartiler/devapartisi` — DEVA Partisi: e-Arşiv'den 3 kayıt.
+- `/siyasipartiler/saadet` — Saadet Partisi: 3 haber.
+- `/siyasipartiler/zaferpartisi` — Zafer Partisi: 2 haber.
+- `/siyasipartiler/tip` — Türkiye İşçi Partisi: 2 parti açıklaması.
+- `/siyasipartiler/bbp` — Büyük Birlik Partisi: 1 başkan haberi ve 1 duyuru. Duyuru metni doğrudan listede yer aldığından `url` liste adresidir.
+- `/siyasipartiler/hudapar` — HÜDA PAR: 2 haber.
+- `/siyasipartiler/dp` — Demokrat Parti: genel başkan, gündem ve genel merkez listelerinden 1'er, toplam 3 haber.
+- `/siyasipartiler/dsp` — Demokratik Sol Parti: 2 genel başkan haberi.
+- `/siyasipartiler/emekpartisi` — Emek Partisi: 2 haber.
+- `/siyasipartiler/tkp` — Türkiye Komünist Partisi: 2 açıklama ve 2 haber.
+- `/siyasipartiler/anahtarparti` — Anahtar Parti: 2 haber.
+
+`perSource` aynı sınırın geçerli olduğu listelerde tek sayıdır. DEM Parti'de `sources` sırasıyla `[3, 2]` döner. Her liste kendi sınırına göre seçilir; aynı URL bir kez döner. Okunamayan kayıtlar varsa sonuç sayısı `limit` değerinden az olabilir. Kaynak erişimi `403` ile reddeder ve hiç haber alınamazsa API `502` ve `detail.code=source_blocked` döndürür.
+
 ## Kulüp haberleri
 
 `GET /kulupler` desteklenen 17 kulübü, haber adreslerini (`endpoint`), resmî kaynaklarını (`sources`), kategori başına (`perSource`) ve toplam (`limit`) kayıt sınırlarını listeler. `API_KEY` tanımlıysa `X-API-Key` başlığını ekleyin.
@@ -220,6 +460,15 @@ Yerel adresler:
 - Sağlık kontrolü: <http://127.0.0.1:8000/health>
 - Swagger arayüzü: <http://127.0.0.1:8000/docs>
 - Haber çıkarımı: `POST http://127.0.0.1:8000/news/extract`
+- Kurumsal haber kategorileri: `GET /nabza-kurumsal`
+- Vakıf dizini, haberleri ve duyuruları: `GET /vakiflar`, `GET /vakiflar/{slug}`
+- Otomotiv dizini ve haberleri: `GET /otomotiv`, `GET /otomotiv/{slug}`
+- Oda dizini, haberleri ve duyuruları: `GET /odalar`, `GET /odalar/{slug}`
+- Sendika dizini ve haberleri: `GET /sendikalar`, `GET /sendikalar/{slug}` (alternatif: `/sendika/{slug}`)
+- Enerji dizini, haberleri ve duyuruları: `GET /enerji`, `GET /enerji/{slug}`
+- Savunma sanayisi dizini ve haberleri: `GET /savunmasanayi`, `GET /savunmasanayi/{slug}`
+- Belediye dizini, haberleri ve duyuruları: `GET /belediyeler`, `GET /belediyeler/{slug}`
+- Siyasi parti dizini ve haberleri: `GET /siyasipartiler`, `GET /siyasipartiler/{slug}`
 - Kurum dizini: `GET http://127.0.0.1:8000/kurumlar`
 - Kurum haberleri: `GET http://127.0.0.1:8000/kurumlar/{slug}`
 - Kulüp dizini: `GET http://127.0.0.1:8000/kulupler`
@@ -462,6 +711,7 @@ Değerler `.env` üzerinden belirlenir:
 | `FETCH_TIMEOUT_SECONDS` | `20` | HTML indirme işlemi için süre sınırı. |
 | `EXTRACTION_TIMEOUT_SECONDS` | `20` | İşçi bekleme/başlatma süresi ile tüm çıkarım denemelerini kapsayan bütün ayrıştırma işi için süre sınırı. Her motora ayrı 20 saniye verilmez. |
 | `MAX_HTML_BYTES` | `5000000` | Açılmış HTML gövdesinin en fazla bayt boyutu. |
+| `MAX_BAYKAR_HTML_BYTES` | `8000000` | Yalnızca gömülü görseller içerebilen Baykar haber detayları için HTML boyutu sınırı (bayt). |
 | `MAX_REDIRECTS` | `5` | İzlenebilecek HTTP yönlendirmesi sayısı. |
 | `MAX_CONCURRENT_REQUESTS` | `4` | Eşzamanlı haber çıkarma isteklerinin sınırı. |
 | `MAX_PARSER_WORKERS` | `2` | Eşzamanlı ayrıştırma işlerinin sınırı. |

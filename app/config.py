@@ -27,6 +27,7 @@ class Settings:
     fetch_timeout_seconds: float = 20
     extraction_timeout_seconds: float = 20
     max_html_bytes: int = 5_000_000
+    max_baykar_html_bytes: int = 8_000_000
     max_redirects: int = 5
     max_concurrent_requests: int = 4
     max_parser_workers: int = 2
@@ -44,6 +45,7 @@ class Settings:
             fetch_timeout_seconds=_number("FETCH_TIMEOUT_SECONDS", 20, 1, 120),
             extraction_timeout_seconds=_number("EXTRACTION_TIMEOUT_SECONDS", 20, 1, 120),
             max_html_bytes=_integer("MAX_HTML_BYTES", 5_000_000, 10_000, 20_000_000),
+            max_baykar_html_bytes=_integer("MAX_BAYKAR_HTML_BYTES", 8_000_000, 10_000, 20_000_000),
             max_redirects=_integer("MAX_REDIRECTS", 5, 0, 10),
             max_concurrent_requests=_integer("MAX_CONCURRENT_REQUESTS", 4, 1, 32),
             max_parser_workers=_integer("MAX_PARSER_WORKERS", 2, 1, 16),

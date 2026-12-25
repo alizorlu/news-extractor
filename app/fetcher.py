@@ -259,11 +259,13 @@ async def fetch_announcement_image(
 
 
 @cache
-def _issuer_tls(filename: str) -> ssl.SSLContext:
+def _issuer_tls(filename: str, *, openssl_defaults: bool = False) -> ssl.SSLContext:
     # Supply a missing intermediate, but still require a trusted system root.
     context = ssl.create_default_context()
     context.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
     context.load_verify_locations(cafile=Path(__file__).with_name(filename))
+    if openssl_defaults:
+        context.set_ciphers("DEFAULT")
     return context
 
 
@@ -305,14 +307,23 @@ async def fetch_html(
             ) as session:
                 for hop in range(max_redirects + 1):
                     options = {}
+                    if current.host == "www.otokar.com.tr":
+                        # Otokar sometimes returns an invalid compressed stream.
+                        options["headers"] = {"Accept-Encoding": "identity"}
                     if current.scheme == "https":
                         if current.host in {
                             "istanbul.gov.tr", "www.istanbul.gov.tr", "www.afad.gov.tr", "www.kvkk.gov.tr",
-                            "www.anadolugroup.com",
+                            "www.anadolugroup.com", "www.fordotosan.com.tr",
                         }:
                             options["ssl"] = _istanbul_tls()
+                        elif current.host == "anadoluisuzu.com.tr":
+                            options["ssl"] = _issuer_tls("gsgccr46alphasslca2025.pem")
                         elif current.host == "www.anayasa.gov.tr":
                             options["ssl"] = _issuer_tls("gsgccr6alphasslca2025.pem")
+                        elif current.host == "www.stm.com.tr":
+                            options["ssl"] = _issuer_tls("GeoTrustTLSRSACAG1.pem")
+                        elif current.host == "www.euas.gov.tr":
+                            options["ssl"] = _issuer_tls("GeoTrustG5TLSRSA4096SHA3842022CA1.pem")
                     async with session.get(current, allow_redirects=False, **options) as response:
                         if response.status in {301, 302, 303, 307, 308}:
                             if hop == max_redirects:

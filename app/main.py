@@ -15,17 +15,25 @@ from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 
 from app import __version__
+from app.automotive import router as automotive_router
 from app.banks import bank_router
 from app.campaigns import router as campaign_router
+from app.chambers import router as chamber_router
 from app.clubs import router as club_router
 from app.config import Settings
+from app.defense import router as defense_router
+from app.energy import router as energy_router
 from app.fetcher import FetchError, fetch_announcement_image, fetch_html
+from app.foundations import router as foundation_router
 from app.holdings import router as holding_router
-from app.institutions import router as institution_router
+from app.institutions import news_endpoint, router as institution_router
 from app.kap import KapFeed, kap_news
 from app.kap_detail import kap_detail
-from app.models import ErrorResponse, ExtractRequest, ExtractResponse
+from app.models import CategoryDirectory, ErrorResponse, ExtractRequest, ExtractResponse
+from app.municipalities import MunicipalityReader, router as municipality_router
+from app.parties import router as party_router
 from app.runner import extraction_job
+from app.unions import alias_router as union_alias_router, router as union_router
 
 logger = logging.getLogger("news_extractor")
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -96,11 +104,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             content={"detail": _error("invalid_request", "Provide a valid public URL and a two-letter language code or null.")},
         )
 
-    app.include_router(institution_router, dependencies=[Depends(authenticate)])
-    app.include_router(club_router, dependencies=[Depends(authenticate)])
-    app.include_router(holding_router, dependencies=[Depends(authenticate)])
-    app.include_router(bank_router, dependencies=[Depends(authenticate)])
+    corporate_routers = (
+        holding_router, bank_router, club_router, institution_router, party_router, defense_router, municipality_router,
+        energy_router, automotive_router, chamber_router, union_router, foundation_router,
+    )
+    for router in corporate_routers:
+        app.include_router(router, dependencies=[Depends(authenticate)])
+    app.include_router(union_alias_router, dependencies=[Depends(authenticate)], include_in_schema=False)
+    for slug in ("adanabb", "sanliurfabb"):
+        app.add_api_route(f"/belediyler/{slug}", news_endpoint(slug, MunicipalityReader), methods=["GET"],
+                          dependencies=[Depends(authenticate)], include_in_schema=False,
+                          response_model=MunicipalityReader.response_model)
     app.include_router(campaign_router, dependencies=[Depends(authenticate)])
+
+    @app.get("/nabza-kurumsal", tags=["Nabza Kurumsal"], summary="Kurumsal haber kategorileri",
+             dependencies=[Depends(authenticate)])
+    @app.get("/nabza-kurumsal/", include_in_schema=False, dependencies=[Depends(authenticate)])
+    async def corporate_directory() -> CategoryDirectory:
+        items = [router.prefix for router in corporate_routers]
+        return CategoryDirectory(count=len(items), items=items)
 
     app.add_api_route("/news/kap", kap_news, methods=["GET"], tags=["News"],
                       dependencies=[Depends(authenticate)])

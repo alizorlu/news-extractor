@@ -73,6 +73,228 @@
       ]
     },
     {
+      "name": "Nabza Kurumsal — Haber kategorileri",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-API-Key", "value": "{{apiKey}}"}],
+        "url": "{{baseUrl}}/nabza-kurumsal"
+      }
+    },
+    {
+      "name": "Vakıflar",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Vakıf dizini", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar"}},
+        {"name": "TEV", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/tev"}},
+        {"name": "LÖSEV", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/losev"}},
+        {"name": "TEGV", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/tegv"}},
+        {"name": "TEMA Vakfı", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/tema"}},
+        {"name": "Sabancı Vakfı", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/sabancivakfi"}},
+        {"name": "Vehbi Koç Vakfı", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/koc"}},
+        {"name": "TSK Mehmetçik Vakfı", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/mehmetcik"}},
+        {"name": "Türkiye Diyanet Vakfı", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/tdv"}},
+        {"name": "İHH", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/ihh"}},
+        {"name": "İKSV İstanbul Film Festivali", "request": {"method": "GET", "url": "{{baseUrl}}/vakiflar/iksv"}}
+      ]
+    },
+    {
+      "name": "Otomotiv",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Otomotiv dizini", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv"}},
+        {"name": "Ford Otosan", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/fordotosan"}},
+        {"name": "Tofaş", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/tofas"}},
+        {"name": "Oyak Renault", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/oyak-renault"}},
+        {"name": "Hyundai", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/hyundai"}},
+        {"name": "Anadolu Isuzu", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/anadoluisuzu"}},
+        {"name": "Karsan", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/karsan"}},
+        {"name": "Doğuş Oto", "request": {"method": "GET", "url": "{{baseUrl}}/otomotiv/dogusoto"}}
+      ]
+    },
+    {
+      "name": "Odalar",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Oda dizini", "request": {"method": "GET", "url": "{{baseUrl}}/odalar"}},
+        {"name": "TOBB", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/tobb"}},
+        {"name": "DEİK", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/deik"}},
+        {"name": "TİM", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/tim"}},
+        {"name": "TÜSİAD", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/tusiad"}},
+        {"name": "MÜSİAD", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/musiad"}},
+        {"name": "İTO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/ito"}},
+        {"name": "İSO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/iso"}},
+        {"name": "ATO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/ato"}},
+        {"name": "ASO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/aso"}},
+        {"name": "İZTO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/izto"}},
+        {"name": "EBSO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/ebso"}},
+        {"name": "KTO", "request": {"method": "GET", "url": "{{baseUrl}}/odalar/kto"}}
+      ]
+    },
+    {
+      "name": "Sendikalar",
+      "description": "Tüm yollar /sendika ön ekiyle de kullanılabilir.",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Sendika dizini", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar"}},
+        {"name": "TÜRK-İŞ", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/turkis"}},
+        {"name": "HAK-İŞ", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/hakis"}},
+        {"name": "Memur-Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/memursen"}},
+        {"name": "DİSK", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/disk"}},
+        {"name": "Türkiye Kamu-Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/kamusen"}},
+        {"name": "KESK", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/kesk"}},
+        {"name": "Birleşik Kamu-İş", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/birlesikkamuis"}},
+        {"name": "TİSK", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/tisk"}},
+        {"name": "Türk Metal", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/tummetal"}},
+        {"name": "Eğitim-Bir-Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/egitimbirsen"}},
+        {"name": "Türk Eğitim-Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/turkegitimsen"}},
+        {"name": "Eğitim Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/egitimsen"}},
+        {"name": "Eğitim-İş", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/egitimis"}},
+        {"name": "Sağlık-Sen", "request": {"method": "GET", "url": "{{baseUrl}}/sendikalar/sagliksen"}}
+      ]
+    },
+    {
+      "name": "Enerji",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen enerji kuruluşları", "request": {"method": "GET", "url": "{{baseUrl}}/enerji"}},
+        {"name": "BOTAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/botas"}},
+        {"name": "TPAO", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/tpao"}},
+        {"name": "Enerjisa", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/enerjisa"}},
+        {"name": "EÜAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/euas"}},
+        {"name": "TEİAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/teias"}},
+        {"name": "TEDAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/tedas"}},
+        {"name": "EPİAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/epias"}},
+        {"name": "Tüpraş", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/tupras"}},
+        {"name": "Petrol Ofisi", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/petrolofisi"}},
+        {"name": "OPET", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/opet"}},
+        {"name": "SOCAR Türkiye", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/socar"}},
+        {"name": "Aksa Enerji", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/aksa"}},
+        {"name": "Zorlu Enerji", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/zorlu"}},
+        {"name": "Aydem Enerji", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/aydem"}},
+        {"name": "Aksa Doğalgaz", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/aksadogalgaz"}},
+        {"name": "İGDAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/igdas"}},
+        {"name": "TENMAK", "request": {"method": "GET", "url": "{{baseUrl}}/enerji/tenmak"}}
+      ]
+    },
+    {
+      "name": "Savunma Sanayisi",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen kuruluşlar", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi"}},
+        {"name": "HAVELSAN", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/havelsan"}},
+        {"name": "STM", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/stm"}},
+        {"name": "MKE", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/mke"}},
+        {"name": "ASFAT", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/asfat"}},
+        {"name": "FNSS", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/fnss"}},
+        {"name": "Otokar", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/otokar"}},
+        {"name": "BMC", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/bmc"}},
+        {"name": "Nurol Makina", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/nurol"}},
+        {"name": "TEI", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/tei"}},
+        {"name": "Alp Havacılık", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/alp"}},
+        {"name": "TÜBİTAK SAGE", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/tubitaksage"}},
+        {"name": "Sarsılmaz", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/sarsilmaz"}},
+        {"name": "TİSAŞ", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/tisarms"}},
+        {"name": "ASPİLSAN Enerji", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/aspilsan"}},
+        {"name": "Baykar", "request": {"method": "GET", "url": "{{baseUrl}}/savunmasanayi/baykar"}}
+      ]
+    },
+    {
+      "name": "Belediyeler",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen belediyeler", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler"}},
+        {"name": "İstanbul", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/istanbulbb"}},
+        {"name": "Ankara", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/ankarabb"}},
+        {"name": "İzmir", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/izmirbb"}},
+        {"name": "Bursa", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/bursabb"}},
+        {"name": "Konya", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/konyabb"}},
+        {"name": "Adana", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/adanabb"}},
+        {"name": "Şanlıurfa", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/sanliurfabb"}},
+        {"name": "Gaziantep", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/gaziantepbb"}},
+        {"name": "Kocaeli", "request": {"method": "GET", "url": "{{baseUrl}}/belediyeler/kocaelibb"}}
+      ]
+    },
+    {
+      "name": "Siyasi Partiler",
+      "auth": {
+        "type": "apikey",
+        "apikey": [
+          {"key": "key", "value": "X-API-Key", "type": "string"},
+          {"key": "value", "value": "{{apiKey}}", "type": "string"},
+          {"key": "in", "value": "header", "type": "string"}
+        ]
+      },
+      "item": [
+        {"name": "Desteklenen siyasi partiler", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler"}},
+        {"name": "AK Parti", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/akparti"}},
+        {"name": "CHP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/chp"}},
+        {"name": "DEM Parti", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/demparti"}},
+        {"name": "MHP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/mhp"}},
+        {"name": "İYİ Parti", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/iyiparti"}},
+        {"name": "Yeniden Refah Partisi", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/yenidenrefahpartisi"}},
+        {"name": "DEVA Partisi", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/devapartisi"}},
+        {"name": "Saadet Partisi", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/saadet"}},
+        {"name": "Zafer Partisi", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/zaferpartisi"}},
+        {"name": "TİP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/tip"}},
+        {"name": "BBP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/bbp"}},
+        {"name": "HÜDA PAR", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/hudapar"}},
+        {"name": "Demokrat Parti", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/dp"}},
+        {"name": "DSP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/dsp"}},
+        {"name": "Emek Partisi", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/emekpartisi"}},
+        {"name": "TKP", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/tkp"}},
+        {"name": "Anahtar Parti", "request": {"method": "GET", "url": "{{baseUrl}}/siyasipartiler/anahtarparti"}}
+      ]
+    },
+    {
       "name": "Kulüpler",
       "auth": {
         "type": "apikey",

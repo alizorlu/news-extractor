@@ -7,7 +7,7 @@ import aiohttp
 from lxml import html
 
 from app.config import Settings
-from app.fetcher import FetchError, PublicResolver, _istanbul_tls, _read_body, _validate_url
+from app.fetcher import FetchError, PublicResolver, _issuer_tls, _istanbul_tls, _read_body, _validate_url
 from .parsers import Card, body_text, clean, image_url, published
 
 
@@ -42,6 +42,9 @@ async def download(
             headers={"User-Agent": settings.user_agent, "Accept-Encoding": encoding, "Accept": mime},
         ) as session:
             tls = _istanbul_tls() if target.host == "www.kvkk.gov.tr" else True
+            if target.host == "www.sabancivakfi.org":
+                # This feed needs OpenSSL's TLS 1.2 defaults and the missing RapidSSL intermediate.
+                tls = _issuer_tls("RapidSSLTLSRSACAG1.pem", openssl_defaults=True)
             if form is not None or payload is not None:
                 headers = {"Referer": referer} if referer else {}
                 request = session.post(target, data=form, json=payload, headers=headers, allow_redirects=False, ssl=tls)
